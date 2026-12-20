@@ -158,7 +158,11 @@ def add_image_dimensions(html: str) -> str:
         if not src_match:
             return tag
         src = src_match.group(1)
-        if not src.startswith("/assets/images/"):
+        # assets/images/extra/ is for unprocessed pass-through images (badges,
+        # SVG, PNG, etc.); leave them untouched and use explicit HTML dimensions.
+        if not src.startswith("/assets/images/") or src.startswith(
+            "/assets/images/extra/"
+        ):
             return tag
         width, height = image_dimensions(src)
         tag = EXISTING_DIM_RE.sub("", tag)
@@ -206,10 +210,11 @@ def build_page(
 
     # Inject footer before the closing body tag.
     footer = footers[FOOTER_VARIANTS.get(rel, DEFAULT_FOOTER)]
-    marker_index = html.rfind("  </body>")
-    if marker_index == -1:
-        raise SystemExit(f"{rel}: missing '  </body>' for footer injection")
-    html = html[:marker_index] + footer + "\n" + html[marker_index:]
+    body_close = list(re.finditer(r"^[ \t]*</body>[ \t]*$", html, re.M))
+    if not body_close:
+        raise SystemExit(f"{rel}: missing </body> for footer injection")
+    marker = body_close[-1]
+    html = html[: marker.start()] + footer + "\n" + html[marker.start() :]
 
     return html
 

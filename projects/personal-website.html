@@ -12,7 +12,7 @@
     <!-- Header -->
     <header class="project-header-container">
       <div class="project-title-container">
-        <h1>My Website</h1>
+        <h1 class="project-oversized-titles">My Website</h1>
         <p class="project-subtitle">2026/08/18 - Present</p>
         <p class="project-subtitle">
           <a
@@ -85,11 +85,64 @@
         <li>
           <h2>Project Summary</h2>
           <p>
-            My personal website is a hub for my curated online presence. A lightweight static design void of javascript
+            My personal website is a hub for my curated online presence.
+            Designed to limit delivery cost, critical resources are inlined to
+            keep page loads within two network round trips. Pages are composed
+            of static HTML with no JavaScript and use modern image and font
+            formats to keep non-gallery pages below 250 KiB. The website was
+            made with utilitarian and minimalist philosophy, using minimalistic
+            brutalism as the primary design aesthetic to balance performance
+            with visual appeal.
           </p>
         </li>
+        <li>
+          <h2>Optimization</h2>
+          <p>
+            Each source image is converted into four AVIF size variants—low,
+            medium, high, and ultra—so the user's browser can select an
+            appropriate version for their display, with a WebP fallback for
+            browsers that do not support AVIF. Images are "lazy loaded" to
+            ensure they are only loaded as required. In the build process, the
+            CSS and regular-weight font are inlined in the HTML, reducing three
+            network round trips to one in text-only pages. There is no
+            JavaScript, frameworks, or dependencies—meaning the only secondary
+            requests are images, greatly decreasing latency-bottlenecked loading
+            time.
+          </p>
+        </li>
+        <li>
+          <h2>Evaluation</h2>
+          <p>
+            Observed homepage load times on simulated 4G connections before RTT
+            optimization were ~450 milliseconds. Once the build script was
+            implemented load times became 250 milliseconds. AVIF was used since
+            the initial version, but simulated JPEG usage shows a small ~20 ms
+            increase in page load time and ~25% larger file sizes at 1080p, with
+            more modest benefits at smaller viewport sizes. I have personally
+            tested the performance in remote environments and subjectively, it's
+            pretty great. Really, no complaints with this one.
+          </p>
+        </li>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://250kb.club/nicholasfortune-ca/"
+          style="margin-inline: auto"
+        >
+          <pre class="ascii-art">
+  _______  ________  ________  ___  __    ________          ________  ___       ___  ___  ________     
+ /  ___  \|\   ____\|\   __  \|\  \|\  \ |\   __  \        |\   ____\|\  \     |\  \|\  \|\   __  \    
+/__/|_/  /\ \  \___|\ \  \|\  \ \  \/  /|\ \  \|\ /_       \ \  \___|\ \  \    \ \  \\\  \ \  \|\ /_   
+|__|//  / /\ \_____  \ \  \\\  \ \   ___  \ \   __  \       \ \  \    \ \  \    \ \  \\\  \ \   __  \  
+    /  /_/__\|____|\  \ \  \\\  \ \  \\ \  \ \  \|\  \       \ \  \____\ \  \____\ \  \\\  \ \  \|\  \ 
+   |\________\____\_\  \ \_______\ \__\\ \__\ \_______\       \ \_______\ \_______\ \_______\ \_______\
+    \|_______|\_________\|_______|\|__| \|__|\|_______|        \|_______|\|_______|\|_______|\|_______|
+             \|_________|</pre>
+          <p class="main-color" style="text-align: center">
+            Proud member of the 250KB Club
+          </p></a
+        >
       </ol>
     </main>
-
   </body>
 </html>

@@ -88,6 +88,7 @@ dt,
 dd,
 p,
 .sub,
+.ascii-art,
 a {
   margin: 0;
   font-weight: inherit;
@@ -135,6 +136,7 @@ dt,
   color: var(--text-color-2);
 }
 
+.ascii-art,
 .sub {
   font-size: calc(var(--text-font-size-3) * 0.75);
   line-height: calc(var(--text-line-height-3) * 0.75);
@@ -164,6 +166,28 @@ hr {
   border: none;
   border-bottom: 1px solid var(--bg-color-2);
   margin-block: 50px;
+}
+
+.ascii-art,
+.main-color {
+  color: var(--text-color-1);
+}
+
+.ascii-art {
+  font-family: var(--font);
+  font-size: calc(var(--text-font-size-3) * 0.75);
+  font-size: calc(80cqi / 62);
+  line-height: 1.15;
+  font-weight: bold;
+  max-width: 100%;
+  overflow-x: auto;
+  text-align: left;
+}
+
+.badge {
+  width: fit-content;
+  height: auto;
+  max-width: 100%;
 }
 
 /* Home definitions */
@@ -258,6 +282,7 @@ hr {
 }
 
 .project-numbered-text {
+  container-type: inline-size;
   text-transform: none;
   display: flex;
   padding: 0;
@@ -511,14 +536,6 @@ footer > :last-child {
     margin-bottom: 5dvh;
   }
 
-  .project-title-container {
-    height: calc(33dvh - 50px);
-  }
-
-  .project-info-container {
-    height: calc(61dvh - 50px);
-  }
-
   .project-oversized-titles {
     font-size: calc(var(--text-font-size-1) * 0.7);
     line-height: calc(var(--text-font-size-1) * 0.7);
@@ -547,6 +564,10 @@ footer > :last-child {
   body {
     width: 90%;
     margin-inline: 5%;
+  }
+
+  .ascii-art {
+    font-size: calc(100cqi / 62);
   }
 
   /* Project definitions */

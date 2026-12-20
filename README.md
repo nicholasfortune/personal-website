@@ -25,4 +25,3 @@ Every image is programmatically re-scaled and re-encoded with low, medium, high,
 All code is licensed under [GNU AGPLv3](file:///home/nick/projects/website/LICENSE).
 
 Written articles, project documentation and media are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-

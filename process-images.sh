@@ -22,7 +22,8 @@ if [ ! -d "$BASE_DIR" ]; then
 fi
 
 # 2. Discover all 'input' subdirectories under assets/images
-mapfile -t input_dirs < <(find "$BASE_DIR" -type d -name "input")
+#    (skip extra/, which is for unprocessed pass-through images)
+mapfile -t input_dirs < <(find "$BASE_DIR" -path "$BASE_DIR/extra" -prune -o -type d -name "input" -print)
 
 if [ ${#input_dirs[@]} -eq 0 ]; then
     echo "Error: No 'input' directories found in $BASE_DIR." >&2
